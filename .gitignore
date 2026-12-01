@@ -1,0 +1,22 @@
+# Build outputs
+bin/
+obj/
+_tools/*/bin/
+_tools/*/obj/
+
+# IDE & Editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+
+# Local diagnostic dumps
+api_dump.txt
+scan_result.txt
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>AutoSellContainer</AssemblyName>
+    <OutputPath>bin\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <LangVersion>7.3</LangVersion>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- 本地 SPT / EFT 游戏目录路径，构建时可通过 -p:EftDir="你的游戏目录" 覆盖 -->
+    <EftDir Condition="'$(EftDir)' == ''">E:\GAME\EFT</EftDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 游戏本体（SPT 4.1.6 / EFT 0.16.9.40743） -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(EftDir)\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Comfort">
+      <HintPath>$(EftDir)\EscapeFromTarkov_Data\Managed\Comfort.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+
+    <!-- SPT 4.x 反射库（原 Aki.Reflection.dll 已不存在） -->
+    <Reference Include="spt-reflection">
+      <HintPath>$(EftDir)\BepInEx\plugins\spt\spt-reflection.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+
+    <!-- BepInEx -->
+    <Reference Include="BepInEx">
+      <HintPath>$(EftDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(EftDir)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+
+    <!-- Unity -->
+    <Reference Include="UnityEngine">
+      <HintPath>$(EftDir)\EscapeFromTarkov_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(EftDir)\EscapeFromTarkov_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(EftDir)\EscapeFromTarkov_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- 仅编译最新的整合代码 -->
+  <ItemGroup>
+    <Compile Remove="**\*.cs" />
+    <Compile Include="AutoSellContainer_Combined.cs" />
+  </ItemGroup>
+</Project>
